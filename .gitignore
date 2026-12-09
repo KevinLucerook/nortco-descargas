@@ -1,3 +1,5 @@
 *.zip
 *.exe
 *.apk
+!Instalar-NortCo.exe
+!NortCo-celular.apk
