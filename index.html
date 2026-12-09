@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NortCo</title>
-  <meta name="description" content="Descarga de NortCo para la computadora y el celular.">
+  <meta name="description" content="NortCo para la computadora y el celular. Entregas, ventas y cuentas de la empresa.">
   <style>
     :root {
       --bg: #f4f6f8;
@@ -12,6 +12,8 @@
       --muted: #5c6b82;
       --navy: #0c1222;
       --line: #d9e1ea;
+      --card: #ffffff;
+      --blue: #2563eb;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
@@ -21,19 +23,20 @@
       color: var(--ink);
       background: var(--bg);
     }
+    a { color: inherit; }
     .banda {
       background:
-        radial-gradient(700px 280px at 90% 0%, rgba(96, 165, 250, 0.22), transparent 55%),
-        #0c1222;
+        radial-gradient(720px 320px at 88% -10%, rgba(96, 165, 250, 0.24), transparent 58%),
+        var(--navy);
       color: #e8eef8;
-      padding: 48px 16px 88px;
+      padding: 46px 20px 108px;
     }
-    .ancho { width: min(880px, calc(100% - 8px)); margin: 0 auto; }
+    .ancho { width: min(1040px, 100%); margin: 0 auto; }
     .marca { display: flex; align-items: center; gap: 14px; }
     .signo {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       background:
         radial-gradient(circle at 32% 30%, #93c5fd 0 3px, transparent 4px),
         radial-gradient(circle at 70% 68%, #60a5fa 0 3px, transparent 4px),
@@ -42,39 +45,42 @@
     }
     h1 {
       margin: 0;
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 700;
       letter-spacing: 0.16em;
     }
-    .banda p {
-      max-width: 34rem;
+    .lead {
+      max-width: 38rem;
       margin: 22px 0 0;
-      font-size: 1.18rem;
-      line-height: 1.45;
+      font-size: 1.2rem;
+      line-height: 1.5;
       color: #c5d0de;
     }
-    main {
-      width: min(880px, calc(100% - 32px));
-      margin: -48px auto 0;
-      padding-bottom: 36px;
-    }
-    .grid {
+    main { width: min(1040px, calc(100% - 32px)); margin: -68px auto 0; padding-bottom: 48px; }
+    .descargas, .oficio, .funciones {
       display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
-    article {
-      background: #fff;
+    .descargas { grid-template-columns: 1fr 1fr; }
+    article, .pieza, .funcion {
+      background: var(--card);
       border: 1px solid var(--line);
       border-radius: 22px;
-      padding: 22px 22px 20px;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.07);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
     }
-    h2 { margin: 0; font-size: 1.2rem; }
-    article p { margin: 10px 0 0; line-height: 1.45; color: var(--muted); }
+    article { padding: 22px; }
+    .etiqueta {
+      margin: 0;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h2 { margin: 8px 0 0; font-size: 1.28rem; }
+    p { margin: 10px 0 0; line-height: 1.5; color: var(--muted); }
     a.btn {
       display: inline-flex;
-      align-items: center;
       margin-top: 18px;
       padding: 13px 16px;
       border-radius: 12px;
@@ -85,17 +91,54 @@
     }
     a.btn:hover { background: #1a2744; }
     a.btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+    .archivo {
+      margin-top: 12px;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
     .nota { font-size: 0.92rem; }
+    .bloque { margin-top: 42px; }
+    .bloque h2 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+    }
+    .intro { max-width: 40rem; margin: 0 0 16px; }
+    .oficio { grid-template-columns: repeat(3, 1fr); }
+    .pieza { overflow: hidden; }
+    .dibujo { display: block; width: 100%; height: auto; background: #eef3f8; }
+    .pieza h3, .funcion h3 { margin: 0; font-size: 1.05rem; color: var(--ink); }
+    .pieza div { padding: 16px 18px 18px; }
+    .funciones { grid-template-columns: 1fr 1fr; }
+    .funcion {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px 18px;
+      box-shadow: none;
+    }
+    .icono {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #e8eef6;
+    }
     footer {
-      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
       color: var(--muted);
       line-height: 1.5;
     }
-    footer a { color: #1e3a5f; }
-    @media (max-width: 740px) {
-      .banda { padding: 32px 16px 76px; }
-      .grid { grid-template-columns: 1fr; }
-      h1 { letter-spacing: 0.12em; }
+    footer a { color: #1e3a5f; font-weight: 650; }
+    @media (max-width: 860px) {
+      .oficio, .descargas, .funciones { grid-template-columns: 1fr; }
+      .banda { padding-top: 32px; }
+      footer { display: block; }
     }
   </style>
 </head>
@@ -106,25 +149,140 @@
         <span class="signo" aria-hidden="true"></span>
         <h1>NORTCO</h1>
       </div>
-      <p>El programa de la empresa para las entregas, las ventas y las cuentas. La computadora y el celular trabajan con la misma información.</p>
+      <p class="lead">El programa de la empresa para las entregas, las ventas y las cuentas. La computadora y el celular trabajan con la misma información.</p>
     </div>
   </header>
   <main>
-    <div class="grid">
+    <section class="descargas" aria-label="Descargas">
       <article>
-        <h2>Computadora</h2>
-        <p>Actualiza el mismo NortCo que ya está instalado. No queda un segundo programa.</p>
-        <a class="btn" href="Instalar-NortCo.exe" download="Instalar-NortCo.exe">Descargar para la computadora</a>
+        <p class="etiqueta">Computadora</p>
+        <h2>El mismo NortCo</h2>
+        <p>Actualiza el programa que ya está instalado. No queda un segundo programa.</p>
+        <a class="btn" href="NortCo.exe" download="NortCo.exe">Descargar NortCo</a>
+        <p class="archivo">NortCo.exe</p>
         <p class="nota">Ábralo y pulse Siguiente. La primera opción ya conserva los datos.</p>
       </article>
       <article>
-        <h2>Celular</h2>
-        <p>Actualiza la misma aplicación del teléfono. No hace falta desinstalarla.</p>
-        <a class="btn" href="NortCo-celular.apk" download="NortCo-celular.apk">Descargar para el celular</a>
-        <p class="nota">Este archivo no se abre en la computadora.</p>
+        <p class="etiqueta">Celular</p>
+        <h2>La misma aplicación</h2>
+        <p>Actualiza NortCo en el teléfono. No hace falta desinstalar la anterior.</p>
+        <a class="btn" href="NortCo.apk" download="NortCo.apk">Descargar NortCo</a>
+        <p class="archivo">NortCo.apk</p>
+        <p class="nota">Ábralo en el celular. En la computadora no se instala.</p>
       </article>
-    </div>
+    </section>
+
+    <section class="bloque">
+      <h2>El trabajo de cada día</h2>
+      <p class="intro">NortCo acompaña el recorrido de la mercadería: el pedido, la entrega y el dinero que vuelve a la empresa.</p>
+      <div class="oficio">
+        <article class="pieza">
+          <svg class="dibujo" viewBox="0 0 320 180" role="img" aria-label="Un reparto que sale con cajas hacia una casa">
+            <rect width="320" height="180" fill="#eef3f8"/>
+            <rect x="0" y="132" width="320" height="48" fill="#d9e3ee"/>
+            <rect x="28" y="78" width="54" height="46" rx="4" fill="#0c1222"/>
+            <rect x="36" y="88" width="16" height="14" rx="2" fill="#93c5fd"/>
+            <rect x="92" y="96" width="86" height="36" rx="8" fill="#1e3a8a"/>
+            <rect x="104" y="104" width="22" height="14" rx="3" fill="#dbeafe"/>
+            <rect x="132" y="104" width="22" height="14" rx="3" fill="#dbeafe"/>
+            <circle cx="112" cy="136" r="10" fill="#0c1222"/>
+            <circle cx="158" cy="136" r="10" fill="#0c1222"/>
+            <rect x="188" y="86" width="28" height="22" rx="3" fill="#2563eb"/>
+            <rect x="220" y="78" width="28" height="30" rx="3" fill="#1d4ed8"/>
+            <rect x="248" y="52" width="46" height="70" rx="4" fill="#0c1222"/>
+            <rect x="256" y="62" width="14" height="12" rx="2" fill="#93c5fd"/>
+            <rect x="274" y="62" width="12" height="12" rx="2" fill="#bfdbfe"/>
+            <rect x="256" y="80" width="30" height="28" rx="2" fill="#1e3a8a"/>
+          </svg>
+          <div>
+            <h3>El reparto</h3>
+            <p>La mercadería sale, se entrega y el cobro queda anotado en el momento.</p>
+          </div>
+        </article>
+        <article class="pieza">
+          <svg class="dibujo" viewBox="0 0 320 180" role="img" aria-label="Un pedido escrito y confirmado">
+            <rect width="320" height="180" fill="#eef3f8"/>
+            <rect x="78" y="28" width="164" height="124" rx="12" fill="#ffffff" stroke="#d9e1ea"/>
+            <rect x="98" y="48" width="86" height="8" rx="4" fill="#0c1222"/>
+            <rect x="98" y="68" width="124" height="6" rx="3" fill="#c5d0de"/>
+            <rect x="98" y="84" width="108" height="6" rx="3" fill="#c5d0de"/>
+            <rect x="98" y="100" width="92" height="6" rx="3" fill="#c5d0de"/>
+            <circle cx="206" cy="124" r="16" fill="#2563eb"/>
+            <path d="M198 124 l6 6 12-14" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h3>La venta</h3>
+            <p>El pedido queda guardado, con su importe, su descuento y su estado.</p>
+          </div>
+        </article>
+        <article class="pieza">
+          <svg class="dibujo" viewBox="0 0 320 180" role="img" aria-label="Cuatro cuentas de la empresa">
+            <rect width="320" height="180" fill="#eef3f8"/>
+            <rect x="46" y="108" width="42" height="40" rx="8" fill="#93c5fd"/>
+            <rect x="108" y="84" width="42" height="64" rx="8" fill="#60a5fa"/>
+            <rect x="170" y="62" width="42" height="86" rx="8" fill="#2563eb"/>
+            <rect x="232" y="40" width="42" height="108" rx="8" fill="#0c1222"/>
+            <rect x="46" y="156" width="228" height="4" rx="2" fill="#d9e1ea"/>
+          </svg>
+          <div>
+            <h3>Las cuentas</h3>
+            <p>Lo cobrado se reparte entre las cuentas y la empresa ve cómo va el día.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Qué se puede hacer</h2>
+      <p class="intro">Todo queda en un solo NortCo. La computadora administra. El celular acompaña el reparto.</p>
+      <div class="funciones">
+        <article class="funcion">
+          <svg class="icono" viewBox="0 0 46 46" aria-hidden="true"><rect x="12" y="14" width="22" height="16" rx="3" fill="#1e3a8a"/><circle cx="16" cy="32" r="3" fill="#0c1222"/><circle cx="30" cy="32" r="3" fill="#0c1222"/></svg>
+          <div>
+            <h3>Entregas</h3>
+            <p>Cada entrega del día, con lo que se cobró y lo que quedó pendiente.</p>
+          </div>
+        </article>
+        <article class="funcion">
+          <svg class="icono" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="18" r="6" fill="#2563eb"/><path d="M12 34c2-6 6-8 11-8s9 2 11 8" fill="#0c1222"/></svg>
+          <div>
+            <h3>Clientes</h3>
+            <p>Nombre, dirección y forma de pago, listos para el próximo pedido.</p>
+          </div>
+        </article>
+        <article class="funcion">
+          <svg class="icono" viewBox="0 0 46 46" aria-hidden="true"><rect x="13" y="12" width="20" height="22" rx="3" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><path d="M18 23 l3 3 7-8" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/></svg>
+          <div>
+            <h3>Pedidos</h3>
+            <p>La preventa se carga y después sigue su camino hasta la entrega.</p>
+          </div>
+        </article>
+        <article class="funcion">
+          <svg class="icono" viewBox="0 0 46 46" aria-hidden="true"><rect x="12" y="16" width="22" height="14" rx="3" fill="#0c1222"/><rect x="12" y="20" width="22" height="3" fill="#93c5fd"/></svg>
+          <div>
+            <h3>Cobros</h3>
+            <p>El pago de una cuenta corriente o de una diferencia que había quedado.</p>
+          </div>
+        </article>
+        <article class="funcion">
+          <svg class="icono" viewBox="0 0 46 46" aria-hidden="true"><rect x="11" y="13" width="16" height="20" rx="2" fill="#dbeafe"/><rect x="19" y="17" width="16" height="20" rx="2" fill="#1e3a8a"/></svg>
+          <div>
+            <h3>Presupuestos</h3>
+            <p>Un documento claro para enviar. La factura oficial se hace en la computadora.</p>
+          </div>
+        </article>
+        <article class="funcion">
+          <svg class="icono" viewBox="0 0 46 46" aria-hidden="true"><rect x="16" y="10" width="14" height="24" rx="3" fill="#0c1222"/><rect x="18" y="14" width="10" height="14" rx="1" fill="#93c5fd"/></svg>
+          <div>
+            <h3>Celular de reparto</h3>
+            <p>El teléfono carga el recorrido y deja los datos en el mismo lugar que la computadora.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <footer>
+      <p>NortCo</p>
       <p>Contacto: <a href="mailto:klucero97@gmail.com">klucero97@gmail.com</a></p>
     </footer>
   </main>
