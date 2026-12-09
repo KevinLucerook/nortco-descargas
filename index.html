@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NortCo</title>
+  <meta name="description" content="Descarga de NortCo para la computadora y el celular.">
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --ink: #172033;
+      --muted: #5c6b82;
+      --navy: #0c1222;
+      --line: #d9e1ea;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .banda {
+      background:
+        radial-gradient(700px 280px at 90% 0%, rgba(96, 165, 250, 0.22), transparent 55%),
+        #0c1222;
+      color: #e8eef8;
+      padding: 48px 16px 88px;
+    }
+    .ancho { width: min(880px, calc(100% - 8px)); margin: 0 auto; }
+    .marca { display: flex; align-items: center; gap: 14px; }
+    .signo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background:
+        radial-gradient(circle at 32% 30%, #93c5fd 0 3px, transparent 4px),
+        radial-gradient(circle at 70% 68%, #60a5fa 0 3px, transparent 4px),
+        linear-gradient(160deg, #2563eb, #1e3a8a);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+    .banda p {
+      max-width: 34rem;
+      margin: 22px 0 0;
+      font-size: 1.18rem;
+      line-height: 1.45;
+      color: #c5d0de;
+    }
+    main {
+      width: min(880px, calc(100% - 32px));
+      margin: -48px auto 0;
+      padding-bottom: 36px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    article {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.07);
+    }
+    h2 { margin: 0; font-size: 1.2rem; }
+    article p { margin: 10px 0 0; line-height: 1.45; color: var(--muted); }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 18px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 650;
+    }
+    a.btn:hover { background: #1a2744; }
+    a.btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+    .nota { font-size: 0.92rem; }
+    footer {
+      margin-top: 22px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    footer a { color: #1e3a5f; }
+    @media (max-width: 740px) {
+      .banda { padding: 32px 16px 76px; }
+      .grid { grid-template-columns: 1fr; }
+      h1 { letter-spacing: 0.12em; }
+    }
+  </style>
+</head>
+<body>
+  <header class="banda">
+    <div class="ancho">
+      <div class="marca">
+        <span class="signo" aria-hidden="true"></span>
+        <h1>NORTCO</h1>
+      </div>
+      <p>El programa de la empresa para las entregas, las ventas y las cuentas. La computadora y el celular trabajan con la misma información.</p>
+    </div>
+  </header>
+  <main>
+    <div class="grid">
+      <article>
+        <h2>Computadora</h2>
+        <p>Un solo archivo. Al abrirlo se instala, y la próxima vez el mismo archivo actualiza el programa.</p>
+        <a class="btn" href="https://github.com/KevinLucerook/nortco-descargas/releases/latest/download/Instalar-NortCo.exe">Descargar para la computadora</a>
+        <p class="nota">Ábralo con doble clic. Elija «Actualizar y conservar los datos».</p>
+      </article>
+      <article>
+        <h2>Celular</h2>
+        <p>El archivo del teléfono. Ábralo en el celular para instalarlo encima de la versión anterior.</p>
+        <a class="btn" href="https://github.com/KevinLucerook/nortco-descargas/releases/latest/download/NortCo-celular.apk">Descargar para el celular</a>
+        <p class="nota">Este archivo no se abre en la computadora.</p>
+      </article>
+    </div>
+    <footer>
+      <p>Contacto: Kevin</p>
+    </footer>
+  </main>
+</body>
+</html>
